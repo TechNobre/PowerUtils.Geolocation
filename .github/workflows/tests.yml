@@ -63,7 +63,7 @@ jobs:
       run: dotnet test --configuration Release --no-build --verbosity normal --results-directory ${{ github.workspace }}/${{ env.COVERAGE_REPORT_DIRECTORY }} --collect:"XPlat Code Coverage"
 
     - name: "Combine Coverage Reports" # This is because one report is produced per project, and we want one result for all of them.
-      uses: danielpalme/ReportGenerator-GitHub-Action@bda4c92e3cde8c572c3ab830ed5caf08ed157460
+      uses: danielpalme/ReportGenerator-GitHub-Action@fd404d06b34ea07a99ad9bf691bfc0b2cb9fcdb4
       with:
         reports: "**/*.cobertura.xml" # REQUIRED # The coverage reports that should be parsed (separated by semicolon). Globbing is supported.
         targetdir: "${{ github.workspace }}" # REQUIRED # The directory where the generated report should be saved.
@@ -95,7 +95,7 @@ jobs:
         thresholds: "10 30"
 
     - name: "Add Coverage in PR Comment"
-      uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88
+      uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c
       if: github.event_name == 'pull_request'
       with:
         header: coverage-report
@@ -111,7 +111,7 @@ jobs:
         if-no-files-found: error
 
     - name: "Publish Test Results"
-      uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a
+      uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525
       if: always()
       with:
         name: "Test Results"
