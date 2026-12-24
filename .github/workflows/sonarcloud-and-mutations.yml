@@ -17,6 +17,13 @@ on:
       - main
 
 
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+
 env:
   FRAMEWORK_VERSION: 'net11.0'
 
@@ -34,14 +41,12 @@ env:
   SONAR_PROJECT_KEY: 'TechNobre_PowerUtils.Geolocation'
 
 
-permissions: {}
-
-
 jobs:
 
   sonar-scanner:
     name: "Sonar Scanner and Mutation Tests"
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       pull-requests: write # To can create a comment with the results

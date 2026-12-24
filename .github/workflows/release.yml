@@ -13,12 +13,17 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: ci-${{ github.repository }}
+  cancel-in-progress: false
+
 
 jobs:
 
   release-version:
     name: "Release new version"
     runs-on: 'ubuntu-latest'
+    timeout-minutes: 10
     permissions:
       contents: write
 
