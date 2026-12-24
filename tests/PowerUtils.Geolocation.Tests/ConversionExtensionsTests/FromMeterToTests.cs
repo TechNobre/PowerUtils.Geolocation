@@ -90,10 +90,15 @@ public sealed class FromMeterToTests
         act.Should().Be(expected);
     }
 
+    public static TheoryData<decimal, decimal> DecimalMeter_FromMeterToKilometer_KilometerData => new()
+    {
+        { 45_120m, 45.12m },
+        { 423_457m, 423.457m },
+        { 11_423_457m, 11_423.457m },
+    };
+
     [Theory]
-    [InlineData(45_120, 45.12)]
-    [InlineData(423_457, 423.457)]
-    [InlineData(11_423_457, 11_423.457)]
+    [MemberData(nameof(DecimalMeter_FromMeterToKilometer_KilometerData))]
     public void DecimalMeter_FromMeterToKilometer_Kilometer(decimal meter, decimal expected)
     {
         // Arrange & Act
@@ -132,10 +137,15 @@ public sealed class FromMeterToTests
         act.Should().Be(expected);
     }
 
+    public static TheoryData<decimal, decimal> DecimalMeter_FromMeterToMile_MileData => new()
+    {
+        { 11_423.457m, 7.098204899547m },
+        { 1.154m, 0.000717062134m },
+        { 221.24m, 0.13747212004m },
+    };
+
     [Theory]
-    [InlineData(11_423.457, 7.098204899547)]
-    [InlineData(1.154, 0.000717062134)]
-    [InlineData(221.24, 0.13747212004)]
+    [MemberData(nameof(DecimalMeter_FromMeterToMile_MileData))]
     public void DecimalMeter_FromMeterToMile_Mile(decimal meter, decimal expected)
     {
         // Arrange & Act
@@ -160,10 +170,15 @@ public sealed class FromMeterToTests
         act.Should().Be(expected);
     }
 
+    public static TheoryData<decimal, DistanceUnit, decimal> DecimalMeter_FromMeterTo_ConversionData => new()
+    {
+        { 2m, DistanceUnit.Kilometer, 0.002m },
+        { 2m, DistanceUnit.Meter, 2m },
+        { 2m, DistanceUnit.Mile, 0.001_242_742m },
+    };
+
     [Theory]
-    [InlineData(2, DistanceUnit.Kilometer, 0.002)]
-    [InlineData(2, DistanceUnit.Meter, 2)]
-    [InlineData(2, DistanceUnit.Mile, 0.001_242_742)]
+    [MemberData(nameof(DecimalMeter_FromMeterTo_ConversionData))]
     public void DecimalMeter_FromMeterTo_Conversion(decimal kilometer, DistanceUnit distanceUnit, decimal expected)
     {
         // Arrange & Act
