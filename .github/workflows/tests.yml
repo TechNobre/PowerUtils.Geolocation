@@ -18,8 +18,9 @@ concurrency:
 
 
 env:
-  SDK_VERSION_9: '9.0.310'
-  SDK_VERSION_8: '8.0.417'
+  SDK_VERSION_10: '10.0.405'
+  SDK_VERSION_9: '9.0.321'
+  SDK_VERSION_8: '8.0.428'
   SDK_VERSION_7: '7.0.410'
   SDK_VERSION_6: '6.0.428'
   COVERAGE_REPORT_DIRECTORY: 'CodeCoverageReports'
@@ -53,6 +54,7 @@ jobs:
       with:
         global-json-file: 'global.json'
         dotnet-version: |
+          ${{ env.SDK_VERSION_10 }}
           ${{ env.SDK_VERSION_9 }}
           ${{ env.SDK_VERSION_8 }}
           ${{ env.SDK_VERSION_7 }}
