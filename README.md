@@ -5,7 +5,7 @@
 ***Library to work with geographic coordinates***
 
 ![Tests](https://github.com/TechNobre/PowerUtils.Geolocation/actions/workflows/tests.yml/badge.svg)
-[![Mutation tests](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2FTechNobre%2FPowerUtils.Geolocation%2Fmain)](https://dashboard.stryker-mutator.io/reports/github.com/TechNobre/PowerUtils.AspNetCore.ErrorHandler/main)
+[![Mutation tests](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2FTechNobre%2FPowerUtils.Geolocation%2Fmain)](https://dashboard.stryker-mutator.io/reports/github.com/TechNobre/PowerUtils.Geolocation/main)
 
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=TechNobre_PowerUtils.Geolocation&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=TechNobre_PowerUtils.Geolocation)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=TechNobre_PowerUtils.Geolocation&metric=coverage)](https://sonarcloud.io/summary/new_code?id=TechNobre_PowerUtils.Geolocation)
@@ -119,7 +119,7 @@ public enum CardinalDirection
 ```csharp
 public enum DistanceUnit
 {
-    kilometer,
+    Kilometer,
     Meter,
     Mile
 }
@@ -169,7 +169,7 @@ Converting (double, decimal, float) numbers in kilometers to a new unit
 
 ```csharp
 // result = 20_000
-var result = 20.FromKilometerTo(DistanceUnit.Meter);
+var result = 20.0.FromKilometerTo(DistanceUnit.Meter);
 ```
 
 
@@ -196,7 +196,7 @@ Converting (double, decimal, float) numbers in meters to a new unit
 
 ```csharp
 // result = 0.002
-var result = 2.FromMeterTo(DistanceUnit.kilometer);
+var result = 2.0.FromMeterTo(DistanceUnit.Kilometer);
 ```
 
 
@@ -222,8 +222,8 @@ var result = (221.24).FromMileToKilometer();
 Converting (double, decimal, float) numbers in miles to a new unit
 
 ```csharp
-// result = 32_18.68
-var result = 2.FromMileTo(DistanceUnit.kilometer);
+// result = 3.218_68
+var result = 2.0.FromMileTo(DistanceUnit.Kilometer);
 ```
 
 
@@ -245,7 +245,7 @@ Convert degree to radian (PI / 180)
 
 ```csharp
 // result = 0.19198621771937624
-var result = 11.ToRadian();
+var result = 11.0.ToRadian();
 ```
 
 

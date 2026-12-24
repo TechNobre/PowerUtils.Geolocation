@@ -87,7 +87,7 @@ body:
     id: framework-version-used
     attributes:
       label: Targeted .NET Platform
-      placeholder: .NET 9.0, .NET 8.0, .NET 7.0, .NET 6.0, etc.
+      placeholder: .NET 11.0, .NET 10.0, .NET 9.0,.NET 8.0, .NET 7.0, .NET 6.0, etc.
     validations:
       required: true
 
