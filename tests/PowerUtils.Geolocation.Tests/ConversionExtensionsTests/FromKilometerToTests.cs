@@ -90,10 +90,15 @@ public sealed class FromKilometerToTests
         act.Should().Be(expected);
     }
 
+    public static TheoryData<decimal, decimal> DecimalKilometer_FromKilometerToMeter_MeterData => new()
+    {
+        { 45.12m, 45_120m },
+        { 423.457m, 423_457m },
+        { 11423.457m, 11_423_457m },
+    };
+
     [Theory]
-    [InlineData(45.12, 45_120)]
-    [InlineData(423.457, 423_457)]
-    [InlineData(11423.457, 11_423_457)]
+    [MemberData(nameof(DecimalKilometer_FromKilometerToMeter_MeterData))]
     public void DecimalKilometer_FromKilometerToMeter_Meter(decimal kilometer, decimal expected)
     {
         // Arrange & Act
@@ -132,10 +137,15 @@ public sealed class FromKilometerToTests
         act.Should().Be(expected);
     }
 
+    public static TheoryData<decimal, decimal> DecimalKilometer_FromKilometerToMile_MileData => new()
+    {
+        { 11423.457m, 7098.204899547m },
+        { 1.154m, 0.717062134m },
+        { 221.24m, 137.47212004m },
+    };
+
     [Theory]
-    [InlineData(11423.457, 7098.204899547)]
-    [InlineData(1.154, 0.717062134)]
-    [InlineData(221.24, 137.47212004)]
+    [MemberData(nameof(DecimalKilometer_FromKilometerToMile_MileData))]
     public void DecimalKilometer_FromKilometerToMile_Mile(decimal kilometer, decimal expected)
     {
         // Arrange & Act
@@ -160,10 +170,15 @@ public sealed class FromKilometerToTests
         act.Should().Be(expected);
     }
 
+    public static TheoryData<decimal, DistanceUnit, decimal> DecimalKilometer_FromKilometerTo_ConversionData => new()
+    {
+        { 2m, DistanceUnit.Kilometer, 2m },
+        { 2m, DistanceUnit.Meter, 2_000m },
+        { 2m, DistanceUnit.Mile, 1.242_742m },
+    };
+
     [Theory]
-    [InlineData(2, DistanceUnit.Kilometer, 2)]
-    [InlineData(2, DistanceUnit.Meter, 2_000)]
-    [InlineData(2, DistanceUnit.Mile, 1.242_742)]
+    [MemberData(nameof(DecimalKilometer_FromKilometerTo_ConversionData))]
     public void DecimalKilometer_FromKilometerTo_Conversion(decimal kilometer, DistanceUnit distanceUnit, decimal expected)
     {
         // Arrange & Act
