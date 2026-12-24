@@ -10,6 +10,13 @@ on:
       - main
 
 
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+
 env:
   SDK_VERSION_9: '9.0.310'
   SDK_VERSION_8: '8.0.417'
@@ -23,9 +30,6 @@ env:
   DOTNET_SYSTEM_CONSOLE_ALLOW_ANSI_COLOR_REDIRECTION: true # Enable ANSI color redirection
   TERM: xterm # Enable ANSI color redirection
   NUGET_XMLDOC_MODE: skip # Disable NuGet XML documentation generation
-
-
-permissions: {}
 
 
 jobs:

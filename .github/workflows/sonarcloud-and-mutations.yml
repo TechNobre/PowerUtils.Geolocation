@@ -17,6 +17,13 @@ on:
       - main
 
 
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+
 env:
   FRAMEWORK_VERSION: 'net10.0'
 
@@ -32,9 +39,6 @@ env:
 
   SONAR_ORGANIZATION: 'technobre'
   SONAR_PROJECT_KEY: 'TechNobre_PowerUtils.Geolocation'
-
-
-permissions: {}
 
 
 jobs:
