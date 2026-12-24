@@ -1,3 +1,10 @@
+# [2.2.0](https://github.com/TechNobre/PowerUtils.Geolocation/compare/v2.1.0...v2.2.0) (2026-12-24)
+
+
+### Features
+
+* upgrade to .NET 11 and update related dependencies ([d5471d7](https://github.com/TechNobre/PowerUtils.Geolocation/commit/d5471d7c2be9c24ba499645810939b88b44bfea3))
+
 # [2.1.0](https://github.com/TechNobre/PowerUtils.Geolocation/compare/v2.0.0...v2.1.0) (2026-02-01)
 
 
