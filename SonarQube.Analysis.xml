@@ -2,4 +2,6 @@
 <SonarQubeAnalysisProperties xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                              xmlns:xsd="http://www.w3.org/2001/XMLSchema"
                              xmlns="http://www.sonarsource.com/msbuild/integration/2015/1">
+  <!-- Images are read as text and raise an encoding warning -->
+  <Property Name="sonar.exclusions">**/*.png</Property>
 </SonarQubeAnalysisProperties>
