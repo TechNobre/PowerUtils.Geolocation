@@ -86,12 +86,6 @@ jobs:
       run: |
         find . -type f -name "*.csproj" -exec sed -i 's/<TargetFrameworks>.*<\/TargetFrameworks>/<TargetFrameworks>${{ env.FRAMEWORK_VERSION }}<\/TargetFrameworks>/g' {} +
 
-    - name: "Set up JDK"
-      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
-      with:
-        distribution: 'temurin'
-        java-version: '17'
-
     - name: "Restore .NET Tools"
       run: dotnet tool restore
 
