@@ -165,7 +165,7 @@ jobs:
           /d:sonar.token="$SONAR_TOKEN" \
           /d:sonar.host.url="https://sonarcloud.io" \
           /d:sonar.cs.vscoveragexml.reportsPaths=coverage.xml \
-          /d:sonar.vstest.reportsPaths="**/*.trx" \
+          /d:sonar.cs.vstest.reportsPaths="**/*.trx" \
           /d:sonar.projectBaseDir="$(pwd)" \
           /d:sonar.scanner.scanAll=false \
           /d:sonar.cs.analyzeRazorCode=false \
