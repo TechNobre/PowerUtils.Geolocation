@@ -68,7 +68,7 @@ jobs:
       run: dotnet test --configuration Release --no-build --verbosity normal --results-directory ${{ github.workspace }}/${{ env.COVERAGE_REPORT_DIRECTORY }} --collect:"XPlat Code Coverage"
 
     - name: "Combine Coverage Reports" # This is because one report is produced per project, and we want one result for all of them.
-      uses: danielpalme/ReportGenerator-GitHub-Action@fd404d06b34ea07a99ad9bf691bfc0b2cb9fcdb4
+      uses: danielpalme/ReportGenerator-GitHub-Action@9535cb1281eb2ecd399e00e357c7edeaab0403a7
       with:
         reports: "**/*.cobertura.xml" # REQUIRED # The coverage reports that should be parsed (separated by semicolon). Globbing is supported.
         targetdir: "${{ github.workspace }}" # REQUIRED # The directory where the generated report should be saved.
@@ -101,7 +101,7 @@ jobs:
     # The path doesn't include subfolders, because "merged" repeats the same tests.
 
     - name: "Test Report as check"
-      uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a # v3.2.0
+      uses: dorny/test-reporter@14de1c42f731ff496d1e7aab59552145f4d84f13 # v3.3.3
       if: success() || failure()
       with:
         name: "Test Summary" # Required by the rules of the main branch: renaming it blocks every pull request
@@ -112,12 +112,12 @@ jobs:
         use-actions-summary: 'false' # Creates the check
 
     - name: "Test Report in the run summary"
-      uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a # v3.2.0
+      uses: dorny/test-reporter@14de1c42f731ff496d1e7aab59552145f4d84f13 # v3.3.3
       if: success() || failure()
       with:
         name: "Test Summary" # Title of the report, no check is created
         path: "${{ github.workspace }}/${{ env.COVERAGE_REPORT_DIRECTORY }}/*.trx"
         reporter: dotnet-trx
-        list-tests: 'failed' # Keeps the page short, the check lists every test
+        list-tests: 'all'
         fail-on-error: 'false' # The first step already fails when a test fails
         fail-on-empty: 'false' # The first step already fails when there are no results
